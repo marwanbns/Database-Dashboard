@@ -109,10 +109,10 @@ L'interface s'organise autour de plusieurs vues :
 * Fils de discussion
 * Brouillon SQL / Python
  
-![Home Page Screenshot](images/DatabasesPage.PNG)
-![Users Page Screenshot](images/DataPage.PNG)
-![Chat Screenshot](images/Data2Page.PNG)
-![Thread Page Screenshot](images/UserPage.PNG)
+![Home Page Screenshot](images/DatabasesPage.png)
+![Users Page Screenshot](images/DataPage.png)
+![Chat Screenshot](images/Data2Page.png)
+![Thread Page Screenshot](images/UserPage.png)
  
 ---
 
