@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pg·lens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-dot"></span>pg<b>·</b>lens</div>
+  <nav class="crumbs" id="crumbs"></nav>
+  <div class="ro-badge" title="Le serveur n'ouvre que des sessions read-only : aucune requête d'écriture n'est jamais envoyée.">
+    <span class="lock">●</span> Lecture seule · les modifications restent en brouillon
+  </div>
+</header>
+
+<div class="layout">
+  <main class="stage" id="stage">
+    <section class="view" id="view"></section>
+    <div class="draft-resizer" id="draftResizer" title="Glisser pour redimensionner"></div>
+    <section class="draft" id="draft"></section>
+  </main>
+
+  <aside class="side" id="side">
+    <div class="side-block">
+      <div class="side-title">Connexion</div>
+      <form id="connForm" class="conn-form" autocomplete="off">
+        <label class="f wide"><span>Hôte</span><input name="host" placeholder="localhost"></label>
+        <label class="f"><span>Port</span><input name="port" value="5432" inputmode="numeric"></label>
+        <label class="f"><span>Utilisateur</span><input name="user" placeholder="postgres"></label>
+        <label class="f wide"><span>Mot de passe</span><input name="password" type="password" placeholder="(ou variable PGPASSWORD)"></label>
+        <button class="btn primary wide" type="submit" id="connBtn">Lister les bases</button>
+      </form>
+      <div id="serverInfo" class="server-info"></div>
+    </div>
+    <div class="side-block grow">
+      <div class="side-title">Bases <span id="dbCount" class="muted"></span>
+        <span class="spacer"></span>
+        <button class="link" id="dbAll">tout</button><button class="link" id="dbNone">aucune</button>
+      </div>
+      <input class="search" id="dbFilter" placeholder="Filtrer…">
+      <div id="dbList" class="db-list"><div class="empty-small">Connectez-vous pour voir les bases.</div></div>
+    </div>
+  </aside>
+</div>
+
+<div id="pop" class="pop hidden"></div>
+<div id="modalWrap" class="modal-wrap hidden"><div class="modal" id="modal"></div></div>
+<div id="toasts" class="toasts"></div>
+<script src="/static/vendor/marked.min.js"></script>
+<script src="/static/vendor/purify.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
